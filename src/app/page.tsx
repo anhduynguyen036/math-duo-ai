@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight, BookOpen, Divide, GraduationCap, Minus, Plus, Shapes, X,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import { MATH_TOPICS, type DifficultyLevel, type MathTopic } from "@/types/math";
 
 const levels = [
@@ -109,9 +108,7 @@ export default function HomePage() {
   const [level, setLevel] = useState<DifficultyLevel>("easy");
 
   return (
-    <>
-      <Navbar />
-      <main className="mx-auto w-full max-w-7xl shrink-0 px-4 pt-5 pb-14 text-slate-900 sm:px-8 sm:pt-8 lg:px-12 lg:[@media(max-height:849px)]:pt-4 lg:[@media(max-height:849px)]:pb-5">
+    <main className="mx-auto w-full max-w-7xl shrink-0 px-4 pt-5 pb-14 text-slate-900 sm:px-8 sm:pt-8 lg:px-12 lg:[@media(max-height:849px)]:pt-4 lg:[@media(max-height:849px)]:pb-5">
         <section className="flex flex-col items-center justify-between overflow-hidden rounded-[2rem] bg-linear-to-br from-indigo-700 via-indigo-600 to-violet-500 px-5 pt-7 text-center text-white sm:flex-row sm:px-8 sm:pt-0 sm:text-left lg:px-12">
           <div className="sm:py-9 lg:py-11 lg:[@media(max-height:849px)]:py-5">
             <p className="flex items-center justify-center gap-2 text-xs font-bold tracking-widest text-indigo-100 uppercase sm:justify-start sm:text-sm">
@@ -178,8 +175,7 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-        </section>
-      </main>
-    </>
+      </section>
+    </main>
   );
 }
