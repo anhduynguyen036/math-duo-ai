@@ -3,9 +3,10 @@
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { BookOpen, ChartColumn, House } from "lucide-react";
+import { BookOpen, House } from "lucide-react";
 import AiTutorChat from "@/components/AiTutorChat";
 import QuizCard from "@/components/QuizCard";
+import ResultSummary from "@/components/ResultSummary";
 import { ALL_QUESTIONS } from "@/data/questions";
 import { saveAttempt } from "@/lib/progress";
 import {
@@ -154,46 +155,12 @@ function PracticeSession({
           </Link>
         </div>
       ) : isFinished ? (
-        /* Màn hình tổng kết điểm (có thể thay bằng <ResultSummary /> khi ghép nhánh feat/ui-qa) */
-        <section className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <p className="text-sm font-bold tracking-wider text-indigo-600 uppercase">
-            Hoàn thành bài luyện tập
-          </p>
-          <h2 className="mt-2 text-3xl font-black text-slate-900">
-            {correctCount} / {questions.length} câu đúng
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Tỷ lệ chính xác:{" "}
-            <strong className="text-indigo-600">
-              {Math.round((correctCount / questions.length) * 100)}%
-            </strong>{" "}
-            — Kết quả đã được lưu vào Dashboard tiến độ!
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={handleRetry}
-              className="rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-indigo-700"
-            >
-              Làm lại
-            </button>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
-            >
-              <House size={18} />
-              Về trang chủ
-            </Link>
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-bold text-indigo-700 transition hover:bg-indigo-100"
-            >
-              <ChartColumn size={18} />
-              Xem Dashboard
-            </Link>
-          </div>
-        </section>
+        <ResultSummary
+          topic={topic}
+          total={questions.length}
+          correct={correctCount}
+          onRetry={handleRetry}
+        />
       ) : (
         /* Bố cục 2 cột: Bên trái giải câu hỏi - Bên phải khung chat Gia sư AI */
         <div className="grid items-start gap-6 lg:grid-cols-12">

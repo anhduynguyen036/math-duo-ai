@@ -1,7 +1,7 @@
 "use client";
 
-import katex from "katex";
 import { ArrowRight } from "lucide-react";
+import LatexText from "@/components/LatexText";
 import type { DifficultyLevel, MathQuestion } from "@/types/math";
 
 export interface QuizCardProps {
@@ -33,24 +33,6 @@ const DIFFICULTY_BADGE: Record<
     className: "border-rose-200 bg-rose-50 text-rose-700",
   },
 };
-
-/** Hiển thị văn bản có công thức Toán bọc trong $...$ bằng KaTeX */
-function MathText({ text }: { text: string }) {
-  const parts = text.split(/(\$[^$]+\$)/g);
-  return (
-    <>
-      {parts.map((part, index) => {
-        if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
-          const html = katex.renderToString(part.slice(1, -1), {
-            throwOnError: false,
-          });
-          return <span key={index} dangerouslySetInnerHTML={{ __html: html }} />;
-        }
-        return <span key={index}>{part}</span>;
-      })}
-    </>
-  );
-}
 
 export default function QuizCard({
   question,
@@ -87,7 +69,7 @@ export default function QuizCard({
 
       {/* Đề bài */}
       <h2 className="mb-6 text-lg font-bold leading-relaxed text-slate-900 sm:text-xl">
-        <MathText text={question.question} />
+        <LatexText text={question.question} />
       </h2>
 
       {/* 4 đáp án A / B / C / D */}
@@ -130,7 +112,7 @@ export default function QuizCard({
                 {label}
               </span>
               <span className="flex-1">
-                <MathText text={option} />
+                <LatexText text={option} />
               </span>
             </button>
           );
@@ -154,14 +136,14 @@ export default function QuizCard({
                 <>
                   Chưa đúng rồi! Đáp án đúng là:{" "}
                   <span className="underline">
-                    <MathText text={question.correctAnswer} />
+                    <LatexText text={question.correctAnswer} />
                   </span>
                 </>
               )}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               <strong className="text-slate-900">Lời giải: </strong>
-              <MathText text={question.explanation} />
+              <LatexText text={question.explanation} />
             </p>
           </div>
 

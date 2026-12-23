@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import LatexText from "@/components/LatexText";
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -191,7 +192,9 @@ export default function AiTutorChat({
                     : "rounded-bl-md border border-slate-200 bg-white text-slate-800"
                 }`}
               >
-                <p>{msg.text}</p>
+                <p>
+                  <LatexText text={msg.text} />
+                </p>
                 {!isUser && msg.isFallback && (
                   <p className="mt-1.5 text-[11px] font-medium text-amber-600">
                     Chế độ gợi ý dự phòng (offline)
